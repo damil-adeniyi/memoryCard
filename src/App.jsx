@@ -1,4 +1,7 @@
 import { useState, useEffect } from 'react';
+import Scoreboard from './components/Scoreboard';
+import StatusBanner from './components/StatusBanner';
+import Card from './components/Cards';
 import './styles/App.css';
 
 function shuffleArray(array) {
@@ -86,47 +89,15 @@ function App() {
 
 	return (
 		<div className="app">
-			<header className="header">
-				<div className="title-section">
-					<h1>Pokémon Memory Game</h1>
-					<p>Click every Pokémon once—don't click the same one twice!</p>
-				</div>
+      <Scoreboard score={score} bestScore={bestScore} />
+      <StatusBanner gameStatus={gameStatus} />
 
-				<div className="scoreboard">
-					<div className="score-item">
-						Score: <strong>{score}</strong>
-					</div>
-					<div className="score-item">
-						Best Score: <strong>{bestScore}</strong>
-					</div>
-				</div>
-			</header>
-
-			{gameStatus === 'won' && (
-				<div className="status-banner win">
-					You caught them all! Click any card to play again.
-				</div>
-			)}
-
-			{gameStatus === 'lost' && (
-				<div className="status-banner lose">
-					Oops! You already clicked that Pokémon. Click any card to try again!
-				</div>
-			)}
-
-			<main className="card-grid">
-				{cards.map((card) => (
-					<div
-						key={card.id}
-						className="card"
-						onClick={() => handleCardClick(card.id)}
-					>
-						<img src={card.image} alt={card.name} />
-						<p>{card.name}</p>
-					</div>
-				))}
-			</main>
-		</div>
+      <main className="card-grid">
+        {cards.map((card) => (
+          <Card key={card.id} card={card} onClick={handleCardClick} />
+        ))}
+      </main>
+    </div>
 	);
 }
 
