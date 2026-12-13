@@ -43,6 +43,17 @@ body {
   margin-bottom: 0.35rem;
 }
 
+.title-section h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #f89b38, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.35rem;
+}
+
 .title-section p {
   color: #94a3b8;
   font-size: 0.95rem;

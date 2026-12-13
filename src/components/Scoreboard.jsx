@@ -3,6 +3,7 @@ export default function Scoreboard({ score, bestScore }) {
     <header className="header">
       <div className="title-section">
         <h1>Pokémon Memory Game</h1>
+        <h2>Test your Might!</h2>
         <p>Click every Pokémon once, don't click the same one twice!</p>
       </div>
 
