@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react"
 import { useState, useEffect } from 'react';
 import Scoreboard from './components/Scoreboard';
 import StatusBanner from './components/StatusBanner';
